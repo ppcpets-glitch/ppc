@@ -158,16 +158,12 @@
   <div class="modal-overlay" id="orderModal" onclick="closeModalOnBg(event)">
     <div class="modal">
       <h3 id="modalTitle">Оформление заказа</h3>
-      <p class="modal-sub" id="modalPrice">Тариф: 500 ₽</p>
-      <div class="field-wrap">
-        <label>Ваш контакт (Telegram или E-mail)</label>
-        <input type="text" id="contactInput" placeholder="@username или name@mail.ru" />
-      </div>
+      <p class="modal-sub" id="modalPrice">Стоимость: 500 ₽ (оплата по СБП)</p>
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="submitOrder()">Перейти к оплате СБП</button>
         <button class="btn" style="width: auto;" onclick="closeModal()">Закрыть</button>
       </div>
-      <div class="success-msg" id="successBox">Заявка сформирована! Персональная ссылка для оплаты через СБП отправлена вам в чат.</div>
+      <div class="success-msg" id="successBox">Счёт на оплату через СБП сформирован.</div>
     </div>
   </div>
   <script>
@@ -180,10 +176,9 @@
     function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
     function closeModalOnBg(e) { if (e.target.id === 'orderModal') closeModal(); }
     function submitOrder() {
-      const val = document.getElementById('contactInput').value.trim();
-      if (!val) { document.getElementById('contactInput').focus(); return; }
       document.getElementById('successBox').style.display = 'block';
     }
   </script>
 </body>
 </html>
+
